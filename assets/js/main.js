@@ -102,7 +102,6 @@
   const progress = $('[data-progress]');
   const hero = $('[data-hero]');
   const heroIn = $('.hero__in');
-  const stretch = $('[data-stretch]');
   const floaters = $$('[data-floaters] .floater');
   const parallax = $$('[data-speed]').filter(el => !el.classList.contains('floater'));
   const stackCards = $$('[data-stack-card]');
@@ -112,24 +111,39 @@
   const brandTile = $('.nav .brand__tile');
   let mx = 0, my = 0, ticking = false;
 
+  let heroOn = true;
+  if (hero) new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; hero.classList.toggle('is-off', !heroOn); }).observe(hero);
+  // Marquee and other idle loops pause while off screen
+  const idleIO = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('is-off', !en.isIntersecting)));
+  $$('.tools, .contact').forEach(el => idleIO.observe(el));
+
+  let lastLogo = -1, lastScrolled = null;
   const frame = () => {
     ticking = false;
     const y = window.scrollY;
     const vh = window.innerHeight;
     const vw = window.innerWidth;
     const docH = document.documentElement.scrollHeight - vh;
-    progress.style.transform = `scaleX(${docH > 0 ? clamp(y / docH) : 0})`;
-    nav.classList.toggle('is-scrolled', y > 24);
-    brandTile.style.setProperty('--logo-s', (1 - clamp(y / 400) * .12).toFixed(3));
 
+    // 1) READ everything first (one layout pass)
+    const k = vw < 760 ? .5 : 1;
+    const pRects = reduceMotion ? [] : parallax.map(el => el.parentElement.getBoundingClientRect());
+    const sRects = reduceMotion ? [] : stackCards.map(c => c.getBoundingClientRect());
+    const dRects = reduceMotion ? [] : draws.map(d => d.getBoundingClientRect());
+    const tRect = timeline && !reduceMotion ? timeline.getBoundingClientRect() : null;
+
+    // 2) WRITE (transforms and opacity only: no layout, cheap to paint)
+    progress.style.transform = `scaleX(${docH > 0 ? clamp(y / docH).toFixed(4) : 0})`;
+    const scrolled = y > 24;
+    if (scrolled !== lastScrolled) { nav.classList.toggle('is-scrolled', scrolled); lastScrolled = scrolled; }
+    const ls = (1 - clamp(y / 400) * .12).toFixed(3);
+    if (ls !== lastLogo) { brandTile.style.setProperty('--logo-s', ls); lastLogo = ls; }
     if (reduceMotion) return;
-    const k = vw < 760 ? .5 : 1;            // calmer on phones
 
-    // Hero: the headline widens, the copy drifts and fades, badges fly outward
-    if (y < vh * 1.3) {
+    // Hero: copy drifts and fades, badges fly outward
+    if (heroOn) {
       const hp = clamp(y / vh);
-      if (stretch) stretch.style.setProperty('--wdth', (100 + hp * 25).toFixed(1));
-      heroIn.style.transform = `translate3d(0, ${y * .28}px, 0)`;
+      heroIn.style.transform = `translate3d(0, ${(y * .28).toFixed(1)}px, 0) scale(${(1 - hp * .06).toFixed(4)})`;
       heroIn.style.opacity = (1 - hp * 1.25).toFixed(3);
       floaters.forEach(f => {
         const s = Number(f.dataset.speed) * k;
@@ -139,36 +153,32 @@
       });
     }
 
-    // Generic parallax, measured on the parent so the element's own transform never feeds back
-    parallax.forEach(el => {
-      const r = el.parentElement.getBoundingClientRect();
+    // Generic parallax (measured on the parent so the element's own transform never feeds back)
+    parallax.forEach((el, i) => {
+      const r = pRects[i];
       if (r.bottom < -200 || r.top > vh + 200) return;
-      const off = (r.top + r.height / 2 - vh / 2) * Number(el.dataset.speed) * k;
-      el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)`;
+      el.style.transform = `translate3d(0, ${((r.top + r.height / 2 - vh / 2) * Number(el.dataset.speed) * k).toFixed(1)}px, 0)`;
     });
 
-    // Stacking cards: a card shrinks and dims as the next one slides over it
+    // Stacking cards: a card shrinks and darkens (overlay opacity, no filter) as the next one slides over it
     stackCards.forEach((c, i) => {
-      const next = stackCards[i + 1];
-      if (!next) return;
-      const r = c.getBoundingClientRect(), n = next.getBoundingClientRect();
+      if (i === stackCards.length - 1) return;
+      const r = sRects[i], n = sRects[i + 1];
+      if (r.bottom < -100 || r.top > vh) return;
       const cover = clamp(1 - (n.top - r.top) / r.height);
-      c.style.setProperty('--s', (1 - cover * .06).toFixed(4));
-      c.style.setProperty('--b', (1 - cover * .35).toFixed(3));
+      c.style.transform = `scale(${(1 - cover * .06).toFixed(4)})`;
+      c.style.setProperty('--b', (cover * .45).toFixed(3));
     });
 
     // Growth chart draws itself as it scrolls into view
-    draws.forEach(d => {
-      const r = d.getBoundingClientRect();
-      const p = clamp((vh - r.top) / (vh * .7));
-      d.style.setProperty('--draw', (1 - p).toFixed(3));
+    draws.forEach((d, i) => {
+      const r = dRects[i];
+      if (r.bottom < 0 || r.top > vh) return;
+      d.style.setProperty('--draw', (1 - clamp((vh - r.top) / (vh * .7))).toFixed(3));
     });
 
     // Timeline rail fills with scroll
-    if (timeline) {
-      const r = timeline.getBoundingClientRect();
-      rail.parentElement.style.setProperty('--fill', clamp((vh * .65 - r.top) / r.height).toFixed(3));
-    }
+    if (tRect && tRect.top < vh && tRect.bottom > 0) rail.style.transform = `scaleY(${clamp((vh * .65 - tRect.top) / tRect.height).toFixed(4)})`;
   };
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', request, { passive: true });

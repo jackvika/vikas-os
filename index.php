@@ -62,11 +62,32 @@ function duration(string $period): string {
 }
 
 /** The VG monogram (vector rebuild of assets/img/logo/vg-mark.svg): V + rising arrow + G. */
+const VG_A = 'M386 861H511L790 1328L985 1024A338 338 0 0 1 1518 955L1442 1031A230 230 0 0 0 1083 1067L789 1532Z';
+const VG_ARROW = 'M726 1095L971 708L914 672L1125 568L1120 805L1062 768L788 1197Z';
+const VG_G = 'M1051 1237A230 230 0 0 0 1277 1422H1438V1263H1277V1155H1546V1531H1277A338 338 0 0 1 978 1351Z';
 function logo_mark(string $class = 'mark'): string {
     return '<svg class="' . $class . '" viewBox="386 568 1160 964" fill="currentColor" aria-hidden="true">'
-        . '<path class="mark__vg" d="M386 861H511L790 1328L985 1024A338 338 0 0 1 1518 955L1442 1031A230 230 0 0 0 1083 1067L789 1532Z"/>'
-        . '<path class="mark__arrow" d="M726 1095L971 708L914 672L1125 568L1120 805L1062 768L788 1197Z"/>'
-        . '<path class="mark__g" d="M1051 1237A230 230 0 0 0 1277 1422H1438V1263H1277V1155H1546V1531H1277A338 338 0 0 1 978 1351Z"/>'
+        . '<path class="mark__vg" d="' . VG_A . '"/><path class="mark__arrow" d="' . VG_ARROW . '"/><path class="mark__g" d="' . VG_G . '"/>'
+        . '</svg>';
+}
+/** Hero version: wipes in, the G swings into place, the arrow shoots up with a trail and a spark, then a light sweep repeats. */
+function logo_hero(): string {
+    return '<svg class="mark mark--hero" viewBox="300 480 1340 1140" aria-hidden="true">'
+        . '<defs>'
+        . '<linearGradient id="vg-fill" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3D6BFF"/><stop offset=".55" stop-color="#5B86FF"/><stop offset="1" stop-color="#A9C0FF"/></linearGradient>'
+        . '<linearGradient id="vg-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        . '<linearGradient id="vg-trail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5B86FF" stop-opacity="0"/><stop offset="1" stop-color="#C9D7FF"/></linearGradient>'
+        . '<clipPath id="vg-clip"><path d="' . VG_A . '"/><path d="' . VG_ARROW . '"/><path d="' . VG_G . '"/></clipPath>'
+        . '<clipPath id="vg-wipe"><rect class="mark__wipe" x="386" y="568" width="1160" height="964"/></clipPath>'
+        . '</defs>'
+        . '<path class="mark__trail" pathLength="1" d="M640 1330 1110 600" stroke="url(#vg-trail)" stroke-width="46" stroke-linecap="round" fill="none"/>'
+        . '<g fill="url(#vg-fill)">'
+        . '<path class="mark__vg" clip-path="url(#vg-wipe)" d="' . VG_A . '"/>'
+        . '<path class="mark__g" d="' . VG_G . '"/>'
+        . '<path class="mark__arrow" d="' . VG_ARROW . '"/>'
+        . '</g>'
+        . '<circle class="mark__spark" cx="1110" cy="590" r="110" fill="none" stroke="#C9D7FF" stroke-width="14"/>'
+        . '<g clip-path="url(#vg-clip)"><rect class="mark__shine" x="0" y="480" width="260" height="1140" fill="url(#vg-shine)"/></g>'
         . '</svg>';
 }
 
@@ -139,14 +160,14 @@ $termData = [
 
   <?= $ogTags ?>
 
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" href="assets/img/favicon.svg?v=5" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico?v=5" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=5">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&family=Inter:opsz,wght@14..32,400..700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=102">
+  <link rel="stylesheet" href="assets/css/style.css?v=103">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -228,7 +249,7 @@ $termData = [
 
   <div class="hero__in">
     <p class="eyebrow eyebrow--live"><i class="dot"></i>Open to work · <?= e($p['city']) ?>, India</p>
-    <div class="hero__logo"><?= logo_mark('mark mark--hero') ?></div>
+    <div class="hero__logo"><span class="hero__halo" aria-hidden="true"></span><?= logo_hero() ?></div>
     <h1 class="hero__title" data-stretch>
       <span class="line"><span>I turn search traffic</span></span>
       <span class="line"><span>into <em class="grad">B2B leads.</em></span></span>
@@ -559,6 +580,6 @@ $termData = [
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
 <script>window.VIKAS = <?= json_encode($termData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
-<script src="assets/js/main.js?v=101" defer></script>
+<script src="assets/js/main.js?v=103" defer></script>
 </body>
 </html>
