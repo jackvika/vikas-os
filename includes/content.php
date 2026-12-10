@@ -23,7 +23,7 @@ return [
     'call_notice_hours' => 2,
     'call_minutes'      => 30,
 
-    'summary' => 'Digital Marketing Specialist & SEO Expert with 3+ years in B2B and export marketing. I rank websites, run Google & Meta campaigns, and turn IndiaMART, Alibaba.com and TradeIndia into steady pipelines of qualified buyers — and I write the code for the pages that convert them.',
+    'summary' => 'Digital Marketing Specialist & SEO Expert with 3+ years in B2B and export marketing. I rank websites, run Google & Meta campaigns, and turn IndiaMART and Alibaba.com into steady pipelines of qualified buyers — and I write the code for the pages that convert them.',
 
     'queries' => [
         'b2b digital marketing specialist india',
@@ -31,12 +31,12 @@ return [
         'alibaba gold supplier account manager',
     ],
 
-    'platforms' => ['Google Ads', 'Meta Ads', 'Google Analytics', 'Search Console', 'IndiaMART', 'Alibaba.com', 'TradeIndia', 'WordPress', 'Meta Business Suite'],
+    'platforms' => ['Google Ads', 'Meta Ads', 'Google Analytics', 'Search Console', 'IndiaMART', 'Alibaba.com', 'WordPress', 'Meta Business Suite'],
 
     'kpis' => [
         ['value' => 200, 'prefix' => '+', 'suffix' => '%', 'label' => 'Organic traffic',       'note' => 'Panchal Plastic Machinery', 'trend' => 'up'],
         ['value' => 3,   'prefix' => '',  'suffix' => '+', 'label' => 'Years in B2B marketing', 'note' => 'Industrial, textile & export', 'trend' => 'flat'],
-        ['value' => 3,   'prefix' => '',  'suffix' => '',  'label' => 'B2B portals managed',    'note' => 'IndiaMART · Alibaba · TradeIndia', 'trend' => 'flat'],
+        ['value' => 11,  'prefix' => '$', 'suffix' => 'K', 'label' => 'Meta Ads budget / month', 'note' => 'Managed solely at Arizone', 'trend' => 'up'],
         ['value' => 4,   'prefix' => '',  'suffix' => '',  'label' => 'Companies served',       'note' => 'Plus freelance clients', 'trend' => 'flat'],
     ],
 
@@ -115,7 +115,7 @@ return [
         ['stage' => 'Get found',  'kpi' => 'Impressions', 'desc' => 'Show up where B2B buyers search — on Google and on the marketplaces they trust.', 'skills' => ['Keyword research', 'On-page SEO', 'Technical SEO', 'Off-page SEO', 'Content writing', 'Competitor analysis']],
         ['stage' => 'Get clicks', 'kpi' => 'Traffic',     'desc' => 'Paid and social campaigns that put the right offer in front of the right audience.', 'skills' => ['Google Ads', 'Meta Ads', 'Social media', 'Email marketing', 'Blog content']],
         ['stage' => 'Convert',    'kpi' => 'Leads',       'desc' => 'Fast pages with clear CTAs that turn visits into inquiries.', 'skills' => ['Landing pages', 'HTML / CSS / JS', 'Bootstrap', 'WordPress', 'PHP', 'Google Analytics']],
-        ['stage' => 'Close',      'kpi' => 'Customers',   'desc' => 'Capture, qualify and follow up every inquiry until it becomes business.', 'skills' => ['IndiaMART', 'Alibaba.com', 'TradeIndia', 'CRM', 'Lead nurturing']],
+        ['stage' => 'Close',      'kpi' => 'Customers',   'desc' => 'Capture, qualify and follow up every inquiry until it becomes business.', 'skills' => ['IndiaMART', 'Alibaba.com', 'CRM', 'Lead nurturing']],
     ],
 
     'experience' => [
@@ -127,6 +127,7 @@ return [
             'current' => true,
             'points'  => [
                 'Manage digital marketing across SEO, Google Ads, Meta Ads and social media.',
+                'Solely manage Meta Ads campaigns with a budget of $11,000 per month.',
                 'Keyword research and competitor analysis to lift rankings and online visibility.',
                 'Migrated the company website from WordPress to PHP and cleaned spam URLs from Google\'s index.',
                 'Handle B2B lead generation and IndiaMART lead management.',
@@ -204,7 +205,6 @@ return [
         ['Social media marketing',         'Paid',      'Arizone · Panchal',               'Brand awareness campaigns'],
         ['IndiaMART lead management',      'B2B',       'Arizone',                          'Domestic B2B pipeline'],
         ['Alibaba.com Gold Supplier Plus', 'B2B',       'Arizone',                          'OEM/ODM listings, global leads'],
-        ['TradeIndia',                     'B2B',       'B2B portfolio',                    'Marketplace presence'],
         ['CRM & lead tracking',            'B2B',       'Arizone · DG Knitting',           'Lead handling & nurturing'],
         ['Google Analytics',               'Analytics', 'Panchal',                          'Ad & traffic performance'],
         ['Meta Business Suite',            'Analytics', 'Panchal',                          'Campaign reporting'],

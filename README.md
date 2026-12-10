@@ -1,8 +1,9 @@
-# Vikas OS: portfolio of Vikas Rambaul Giri
+# Growth Engine: portfolio of Vikas Rambaul Giri
 
-A portfolio you can boot: a desktop-style site with draggable windows, a dock,
-Spotlight search, a working terminal, a job-description fit checker and a
-contact form that emails via PHPMailer (SMTP).
+A one-page scrolling portfolio: dark hero with floating tool badges, scroll-driven
+parallax, stacking service cards, case studies with drawn charts, a filling
+experience timeline, a job-description fit checker, "Book a Call" and a contact
+form that emails via PHPMailer (SMTP). Fonts: Mona Sans, Inter, Geist Mono.
 
 **Stack:** PHP 8.2, vanilla JS/CSS, PHPMailer 7 (bundled, no Composer), Docker.
 
